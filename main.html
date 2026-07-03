@@ -1,0 +1,110 @@
+import React from "react";
+import React, { useState } from "react";
+import "./App.css";
+
+export default function App() {
+  const questions = [
+    {
+      question: "2 + 3 = ?",
+      options: ["4", "5", "6", "7"],
+      answer: "5"
+    },
+    {
+      question: "Hewan yang bisa terbang adalah...",
+      options: ["Kucing", "Ayam", "Burung", "Ikan"],
+      answer: "Burung"
+    },
+    {
+      question: "Warna langit di siang hari adalah...",
+      options: ["Merah", "Hijau", "Biru", "Hitam"],
+      answer: "Biru"
+    }
+  ];
+
+  const [current, setCurrent] = useState(0);
+  const [score, setScore] = useState(0);
+  const [finished, setFinished] = useState(false);
+  const [feedback, setFeedback] = useState("");
+
+  const handleAnswer = (option) => {
+    if (option === questions[current].answer) {
+      setScore(score + 10);
+      setFeedback("Benar! 🎉");
+    } else {
+      setFeedback("Salah 😢");
+    }
+
+    setTimeout(() => {
+      setFeedback("");
+      const next = current + 1;
+      if (next < questions.length) {
+        setCurrent(next);
+      } else {
+        setFinished(true);
+      }
+    }, 1000);
+  };
+
+  return (
+    <div className="app-layout">
+
+      {/* Sidebar */}
+      <div className="sidebar">
+        <h2 className="logo">🎮 Kuis SD</h2>
+        <ul>
+          <li className="active">🧠 Quiz</li>
+          <li>🏆 Skor</li>
+          <li>🎁 Hadiah</li>
+        </ul>
+      </div>
+
+      {/* Main */}
+      <div className="main">
+        <div className="navbar">
+          <h1>Kuis Anak SD</h1>
+          <span>⭐ Skor: {score}</span>
+        </div>
+
+        <div className="card full">
+          {finished ? (
+            <div className="center">
+              <h2>Hebat! 🎉</h2>
+              <p>Skor Kamu: {score}</p>
+              <p>
+                {score >= 30 ? "🏅 Pintar Sekali!" : "👍 Tetap Semangat!"}
+              </p>
+              <button>
+  className="btn"
+  onClick={() => {
+    setCurrent(0);
+    setScore(0);
+    setFinished(false);
+  }}
+>
+  Main Lagi 🔄
+</button>
+            </div>
+          ) : (
+            <div>
+              <h2>{questions[current].question}</h2>
+
+              <div className="options">
+                {questions[current].options.map((opt, i) => (
+                  <button>
+                    key={i}
+                    className="btn option"
+                    onClick={() => handleAnswer(opt)}
+                  >
+                    {opt}
+                  </button>
+                ))}
+              </div>
+
+              {feedback && <p className="feedback">{feedback}</p>}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
